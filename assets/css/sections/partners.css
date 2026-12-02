@@ -1,0 +1,89 @@
+@layer components {
+  .partners {
+    background: oklch(1 0 0);
+  }
+
+  .partners-bar {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.6rem;
+    align-items: center;
+    width: var(--wrap);
+    margin-inline: auto;
+  }
+
+  .partners-scroller {
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+
+  .partners-scroller::-webkit-scrollbar {
+    display: none;
+  }
+
+  .partners-track {
+    display: flex;
+    align-items: center;
+    gap: clamp(2rem, 4vw, 3.5rem);
+    width: max-content;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .partners-logo {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    height: 7.75rem;
+    min-width: 9rem;
+  }
+
+  .partners-logo img {
+    display: block;
+    height: 6rem;
+    width: auto;
+    max-width: 16rem;
+    object-fit: contain;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .partners-arrow {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex-shrink: 0;
+    padding: 0;
+    border: 1px solid color-mix(in oklab, var(--color-gold) 40%, var(--color-border));
+    border-radius: var(--radius-s);
+    background: var(--color-surface);
+    color: var(--color-gold);
+    line-height: 0;
+    cursor: pointer;
+  }
+
+  .partners-arrow svg {
+    display: block;
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+
+  .partners-arrow:hover:not(:disabled) {
+    border-color: var(--color-gold);
+    background: var(--color-gold-soft);
+  }
+
+  .partners-arrow:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  .partners-arrow:focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 2px;
+  }
+}

@@ -13,6 +13,7 @@
 @import url("./components/cookie.css") layer(components);
 @import url("./sections/hero.css") layer(components);
 @import url("./sections/trust.css") layer(components);
+@import url("./sections/partners.css") layer(components);
 @import url("./sections/pricing.css") layer(components);
 @import url("./sections/process.css") layer(components);
 @import url("./sections/quiz.css") layer(components);
