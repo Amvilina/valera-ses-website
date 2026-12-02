@@ -93,6 +93,41 @@
     inset: 0;
   }
 
+  @media (max-width: 55.99rem) {
+    .wrap:has(.price-board--scroll) {
+      min-width: 0;
+    }
+
+    .price-board--scroll {
+      display: flex;
+      align-items: stretch;
+      width: 100%;
+      min-width: 0;
+      gap: var(--space-3);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-gold) transparent;
+      padding-bottom: 0.35rem;
+    }
+
+    .price-board--scroll::-webkit-scrollbar {
+      height: 0.35rem;
+    }
+
+    .price-board--scroll::-webkit-scrollbar-thumb {
+      background: var(--color-gold);
+    }
+
+    .price-board--scroll .price-row {
+      flex: 0 0 100%;
+      min-width: 0;
+      scroll-snap-align: start;
+      grid-template-rows: auto auto auto 1fr auto auto;
+    }
+  }
+
   @media (min-width: 56rem) {
     .price-board {
       grid-template-columns: repeat(3, minmax(0, 1fr));
