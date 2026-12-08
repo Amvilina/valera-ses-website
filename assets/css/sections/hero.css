@@ -45,22 +45,6 @@
     background: var(--color-gold);
   }
 
-  .hero-license {
-    margin-top: var(--space-3);
-    font-size: var(--step--1);
-    max-width: none;
-  }
-
-  .hero-license a {
-    color: var(--color-gold);
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
-  }
-
-  .hero-license a:hover {
-    color: color-mix(in oklab, var(--color-gold) 78%, black);
-  }
-
   .hero .checks {
     margin-top: var(--space-4);
     max-width: 28rem;
@@ -150,6 +134,7 @@
 
   @media (max-width: 63.99rem) {
     .hero {
+      padding-block-start: calc(var(--section-space) + 3.5rem);
       position: relative;
       isolation: isolate;
       color: oklch(0.96 0.012 150);
@@ -166,26 +151,10 @@
       max-width: 20ch;
     }
 
-    .hero-license,
     .hero .checks,
     .hero-price,
     .hero-form {
       margin-top: 0;
-    }
-
-    .hero-license a {
-      display: inline-block;
-      max-width: 100%;
-      padding: 0.28em 0.55em 0.32em;
-      background: var(--color-gold);
-      color: var(--color-accent-fg);
-      text-decoration: none;
-      line-height: 1.35;
-    }
-
-    .hero-license a:hover {
-      color: var(--color-accent-fg);
-      background: color-mix(in oklab, var(--color-gold) 86%, black);
     }
 
     .hero .checks {
@@ -253,8 +222,8 @@
       background:
         linear-gradient(
           180deg,
-          oklch(0.14 0.03 155 / 0.58) 0%,
-          oklch(0.1 0.03 155 / 0.78) 100%
+          oklch(0.12 0.03 155 / 0.76) 0%,
+          oklch(0.08 0.025 155 / 0.9) 100%
         );
     }
   }
