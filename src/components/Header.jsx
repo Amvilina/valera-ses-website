@@ -61,7 +61,7 @@ export default function Header({ variant = "landing" }) {
     <header className="site-header" ref={header}>
       <div className="wrap">
         <Link className="site-logo" to="/">
-          <img src="/assets/img/logo.webp" alt="ГОС СЭС" />
+          <img src="/assets/img/logo.webp" alt="ГОС СЭС" width="48" height="48" />
           <span>ГОС СЭС</span>
         </Link>
         {variant === "legal" || variant === "thanks" ? (

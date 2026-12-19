@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { CERTS, PRICES, REVIEWS, TEAM } from "../data/site";
 import { CallButton } from "../components/CallModal";
 import LeadForm from "../components/LeadForm";
@@ -8,6 +9,14 @@ import ShotCarousel from "../components/ShotCarousel";
 export default function LandingPage({ page }) {
   return (
     <main id="content">
+      {page.path !== "/" ? (
+        <nav className="crumbs wrap" aria-label="Навигация">
+          <ol>
+            <li><Link to="/">Главная</Link></li>
+            <li aria-current="page">{page.crumb}</li>
+          </ol>
+        </nav>
+      ) : null}
       <section className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">

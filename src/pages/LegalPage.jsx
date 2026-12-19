@@ -1,17 +1,10 @@
-import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 
-export default function LegalPage({ html, title, description }) {
+export default function LegalPage({ html }) {
   const navigate = useNavigate();
 
-  useEffect(() => {
-    document.title = title;
-    const meta = document.querySelector('meta[name="description"]');
-    if (meta) meta.setAttribute("content", description);
-  }, [title, description]);
-
   return (
-    <main className="legal">
+    <main className="legal" id="content">
       <article
         className="wrap legal-doc"
         dangerouslySetInnerHTML={{ __html: html }}

@@ -1,4 +1,18 @@
 @layer utilities {
+  .skip-link {
+    position: absolute;
+    inset-inline-start: 0.75rem;
+    top: -3rem;
+    z-index: 20;
+    padding: 0.45rem 0.75rem;
+    background: var(--color-surface);
+    color: var(--color-ink);
+  }
+
+  .skip-link:focus {
+    top: 0.75rem;
+  }
+
   .visually-hidden {
     position: absolute;
     width: 1px;

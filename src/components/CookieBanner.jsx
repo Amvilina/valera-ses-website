@@ -1,14 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 
 export default function CookieBanner() {
-  const [visible, setVisible] = useState(() => {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
     try {
-      return localStorage.getItem("cookie-ok") !== "1";
+      setVisible(localStorage.getItem("cookie-ok") !== "1");
     } catch {
-      return true;
+      setVisible(true);
     }
-  });
+  }, []);
 
   if (!visible) return null;
 

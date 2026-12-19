@@ -5,6 +5,7 @@ import { CallProvider } from "./components/CallModal";
 import CookieBanner from "./components/CookieBanner";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
+import Seo from "./components/Seo";
 import LandingPage from "./pages/LandingPage";
 import LegalPage from "./pages/LegalPage";
 import ThanksPage from "./pages/ThanksPage";
@@ -41,14 +42,8 @@ const LEGAL = {
 
 function usePageChrome() {
   const location = useLocation();
-  const landing = Object.values(LANDINGS).find((page) => page.path === location.pathname || (page.path === "/" && location.pathname === "/index.html"));
-  const legal = LEGAL[location.pathname];
 
   useEffect(() => {
-    if (landing) {
-      document.title = landing.title;
-      document.querySelector('meta[name="description"]')?.setAttribute("content", landing.description);
-    }
     window.ym?.(114209573, "hit", location.pathname + location.search + location.hash);
     if (location.hash) {
       const id = location.hash.slice(1);
@@ -56,9 +51,7 @@ function usePageChrome() {
     } else {
       window.scrollTo(0, 0);
     }
-  }, [location, landing]);
-
-  return { landing, legal, thanks: location.pathname === "/spasibo.html" };
+  }, [location]);
 }
 
 function LandingShell({ page }) {
@@ -89,40 +82,45 @@ function LandingShell({ page }) {
 }
 
 export default function App() {
+  const location = useLocation();
   usePageChrome();
 
   return (
-    <Routes>
-      <Route path="/" element={<LandingShell page={LANDINGS.home} />} />
-      <Route path="/index.html" element={<LandingShell page={LANDINGS.home} />} />
-      <Route path="/tarakany.html" element={<LandingShell page={LANDINGS.tarakany} />} />
-      <Route path="/klopy.html" element={<LandingShell page={LANDINGS.klopy} />} />
-      <Route path="/gryzuny.html" element={<LandingShell page={LANDINGS.gryzuny} />} />
-      <Route path="/dezinfekciya.html" element={<LandingShell page={LANDINGS.dezinfekciya} />} />
-      {Object.entries(LEGAL).map(([path, page]) => (
+    <>
+      <Seo pathname={location.pathname} />
+      <a className="skip-link" href="#content">К содержанию</a>
+      <Routes>
+        <Route path="/" element={<LandingShell page={LANDINGS.home} />} />
+        <Route path="/index.html" element={<LandingShell page={LANDINGS.home} />} />
+        <Route path="/tarakany.html" element={<LandingShell page={LANDINGS.tarakany} />} />
+        <Route path="/klopy.html" element={<LandingShell page={LANDINGS.klopy} />} />
+        <Route path="/gryzuny.html" element={<LandingShell page={LANDINGS.gryzuny} />} />
+        <Route path="/dezinfekciya.html" element={<LandingShell page={LANDINGS.dezinfekciya} />} />
+        {Object.entries(LEGAL).map(([path, page]) => (
+          <Route
+            key={path}
+            path={path}
+            element={
+              <>
+                <Header variant="legal" />
+                <LegalPage html={page.html} />
+                <Footer compact />
+              </>
+            }
+          />
+        ))}
         <Route
-          key={path}
-          path={path}
+          path="/spasibo.html"
           element={
             <>
-              <Header variant="legal" />
-              <LegalPage {...page} />
+              <Header variant="thanks" />
+              <ThanksPage />
               <Footer compact />
             </>
           }
         />
-      ))}
-      <Route
-        path="/spasibo.html"
-        element={
-          <>
-            <Header variant="thanks" />
-            <ThanksPage />
-            <Footer compact />
-          </>
-        }
-      />
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </>
   );
 }

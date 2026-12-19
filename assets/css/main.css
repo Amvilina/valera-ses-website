@@ -11,6 +11,7 @@
 @import url("./components/footer.css") layer(components);
 @import url("./components/modal.css") layer(components);
 @import url("./components/cookie.css") layer(components);
+@import url("./components/crumbs.css") layer(components);
 @import url("./sections/hero.css") layer(components);
 @import url("./sections/trust.css") layer(components);
 @import url("./sections/partners.css") layer(components);
