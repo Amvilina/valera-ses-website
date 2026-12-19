@@ -25,7 +25,7 @@ function escapeAttr(value) {
 
 function applyHead(html, page) {
   const url = absUrl(page.path);
-  const image = absUrl(SITE.ogImage);
+  const image = absUrl(page.ogImage || SITE.ogImage);
   let next = html.replace(/<title>[^<]*<\/title>/, `<title>${page.title}</title>`);
   next = upsertMeta(next, "name", "description", page.description);
   next = upsertMeta(next, "name", "robots", page.robots);

@@ -9,6 +9,9 @@ import Seo from "./components/Seo";
 import LandingPage from "./pages/LandingPage";
 import LegalPage from "./pages/LegalPage";
 import ThanksPage from "./pages/ThanksPage";
+import BlogPage from "./pages/BlogPage";
+import BlogPostPage from "./pages/BlogPostPage";
+import { getPost } from "./data/blog";
 import privacy from "./legal/privacy.html?raw";
 import oferta from "./legal/oferta.html?raw";
 import soglasie from "./legal/soglasie.html?raw";
@@ -96,6 +99,28 @@ export default function App() {
         <Route path="/klopy.html" element={<LandingShell page={LANDINGS.klopy} />} />
         <Route path="/gryzuny.html" element={<LandingShell page={LANDINGS.gryzuny} />} />
         <Route path="/dezinfekciya.html" element={<LandingShell page={LANDINGS.dezinfekciya} />} />
+        <Route
+          path="/blog.html"
+          element={
+            <CallProvider>
+              <Header variant="landing" />
+              <BlogPage />
+              <Footer />
+              <CookieBanner />
+            </CallProvider>
+          }
+        />
+        <Route
+          path="/podgotovka-kvartiry.html"
+          element={
+            <CallProvider>
+              <Header variant="landing" />
+              <BlogPostPage post={getPost("/podgotovka-kvartiry.html")} />
+              <Footer />
+              <CookieBanner />
+            </CallProvider>
+          }
+        />
         {Object.entries(LEGAL).map(([path, page]) => (
           <Route
             key={path}

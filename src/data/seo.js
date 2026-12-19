@@ -1,4 +1,5 @@
 import { LANDINGS } from "./landings";
+import { BLOG_INDEX, getPost } from "./blog";
 
 export const SITE = {
   origin: "https://xn----etb7amba7f.xn--p1ai",
@@ -36,6 +37,8 @@ export const PRERENDER_PATHS = [
   "/klopy.html",
   "/gryzuny.html",
   "/dezinfekciya.html",
+  "/blog.html",
+  "/podgotovka-kvartiry.html",
   "/privacy.html",
   "/oferta.html",
   "/soglasie.html",
@@ -59,6 +62,29 @@ export function resolvePage(pathname) {
       robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
       type: "website",
       landing,
+    };
+  }
+  if (path === BLOG_INDEX.path) {
+    return {
+      path: BLOG_INDEX.path,
+      title: BLOG_INDEX.title,
+      description: BLOG_INDEX.description,
+      robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      type: "website",
+      blog: BLOG_INDEX,
+    };
+  }
+  const post = getPost(path);
+  if (post) {
+    return {
+      path: post.path,
+      title: post.title,
+      description: post.description,
+      robots: "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+      type: "article",
+      ogImage: post.image,
+      ogImageAlt: post.imageAlt,
+      post,
     };
   }
   if (LEGAL_SEO[path]) {
@@ -142,6 +168,39 @@ export function jsonLd(page) {
       about: { "@id": `${SITE.origin}/#business` },
     },
   ];
+
+  if (page.blog) {
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Главная", item: `${SITE.origin}/` },
+        { "@type": "ListItem", position: 2, name: page.blog.crumb, item: url },
+      ],
+    });
+  }
+
+  if (page.post) {
+    graph.push({
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Главная", item: `${SITE.origin}/` },
+        { "@type": "ListItem", position: 2, name: "Блог", item: absUrl(BLOG_INDEX.path) },
+        { "@type": "ListItem", position: 3, name: page.post.crumb, item: url },
+      ],
+    });
+    graph.push({
+      "@type": "BlogPosting",
+      headline: page.post.h1,
+      description: page.description,
+      datePublished: page.post.date,
+      dateModified: page.post.date,
+      inLanguage: "ru-RU",
+      image: absUrl(page.post.image),
+      author: { "@id": `${SITE.origin}/#business` },
+      publisher: { "@id": `${SITE.origin}/#business` },
+      mainEntityOfPage: url,
+    });
+  }
 
   if (page.landing && page.path !== "/") {
     graph.push({

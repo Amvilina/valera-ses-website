@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { MAX_URL, PHONE, PHONE_TEL, SERVICES, TG_URL } from "../data/site";
 import { CallButton } from "./CallModal";
 
@@ -25,9 +25,13 @@ function Stats() {
   );
 }
 
+const SECTION_PAGES = new Set(["/", "/tarakany.html", "/klopy.html", "/gryzuny.html", "/dezinfekciya.html"]);
+
 export default function Header({ variant = "landing" }) {
   const header = useRef(null);
   const navOn = useRef(null);
+  const { pathname } = useLocation();
+  const sectionHref = (id) => (SECTION_PAGES.has(pathname) ? `#${id}` : `/#${id}`);
 
   useEffect(() => {
     const node = header.current;
@@ -98,12 +102,13 @@ export default function Header({ variant = "landing" }) {
                       ))}
                     </div>
                   </details>
-                  <a href="#services">Цены</a>
-                  <a href="#process">Как работаем</a>
-                  <a href="#why">Преимущества</a>
-                  <a href="#team">Команда</a>
-                  <a href="#faq">FAQ</a>
-                  <a href="#contacts">Контакты</a>
+                  <a href={sectionHref("services")}>Цены</a>
+                  <a href={sectionHref("process")}>Как работаем</a>
+                  <a href={sectionHref("why")}>Преимущества</a>
+                  <a href={sectionHref("team")}>Команда</a>
+                  <a href={sectionHref("faq")}>FAQ</a>
+                  <Link to="/blog.html">Блог</Link>
+                  <a href={sectionHref("contacts")}>Контакты</a>
                 </nav>
                 <div className="nav-modal-end">
                   <Stats />

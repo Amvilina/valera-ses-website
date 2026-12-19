@@ -31,7 +31,7 @@ function setLink(rel, href, extra = {}) {
 
 export function applySeo(page) {
   const url = absUrl(page.path);
-  const image = absUrl(SITE.ogImage);
+  const image = absUrl(page.ogImage || SITE.ogImage);
   document.title = page.title;
   document.documentElement.lang = "ru";
   setMeta("name", "description", page.description);
@@ -45,7 +45,7 @@ export function applySeo(page) {
   setMeta("property", "og:description", page.description);
   setMeta("property", "og:url", url);
   setMeta("property", "og:image", image);
-  setMeta("property", "og:image:alt", "Специалист ГОС СЭС");
+  setMeta("property", "og:image:alt", page.ogImageAlt || "Специалист ГОС СЭС");
   setMeta("name", "twitter:card", "summary_large_image");
   setMeta("name", "twitter:title", page.title);
   setMeta("name", "twitter:description", page.description);

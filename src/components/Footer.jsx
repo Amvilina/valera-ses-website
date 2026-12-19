@@ -63,6 +63,8 @@ export default function Footer({ compact = false }) {
                     <Link to={item.href}>{item.label}</Link>
                   </span>
                 ))}
+                {" · "}
+                <Link to="/blog.html">Блог</Link>
               </p>
             </>
           )}
