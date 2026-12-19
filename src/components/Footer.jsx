@@ -57,12 +57,14 @@ export default function Footer({ compact = false }) {
                 <Link className="is-doc" to="/oferta.html">Публичная оферта</Link>
               </p>
               <p>
-                {SERVICES.map((item, index) => (
+                {SERVICES.slice(0, 3).map((item, index) => (
                   <span key={item.href}>
                     {index ? " · " : null}
                     <Link to={item.href}>{item.label}</Link>
                   </span>
                 ))}
+                <br />
+                <Link to={SERVICES[3].href}>{SERVICES[3].label}</Link>
                 {" · "}
                 <Link to="/blog.html">Блог</Link>
               </p>
