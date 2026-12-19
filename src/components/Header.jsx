@@ -1,0 +1,123 @@
+import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
+import { MAX_URL, PHONE, PHONE_TEL, SERVICES, TG_URL } from "../data/site";
+import { CallButton } from "./CallModal";
+
+function Socials() {
+  return (
+    <div className="header-social">
+      <a href={MAX_URL} target="_blank" rel="noopener noreferrer">
+        <img src="/assets/img/social-max.svg" alt="Макс" width="24" height="24" />
+      </a>
+      <a href={TG_URL} target="_blank" rel="noopener noreferrer">
+        <img src="/assets/img/social-tg.svg" alt="Telegram" width="24" height="24" />
+      </a>
+    </div>
+  );
+}
+
+function Stats() {
+  return (
+    <div className="header-meta is-stats">
+      <p className="header-city">11 лет опыта</p>
+      <p className="header-hours">Более 2400 довольных клиентов</p>
+    </div>
+  );
+}
+
+export default function Header({ variant = "landing" }) {
+  const header = useRef(null);
+  const navOn = useRef(null);
+
+  useEffect(() => {
+    const node = header.current;
+    if (!node) return;
+    const setOffset = () => {
+      document.documentElement.style.setProperty("--header-offset", `${node.getBoundingClientRect().height}px`);
+    };
+    setOffset();
+    const observer = "ResizeObserver" in window ? new ResizeObserver(setOffset) : null;
+    observer?.observe(node);
+    return () => observer?.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (variant !== "landing") return;
+    const close = () => {
+      if (navOn.current) navOn.current.checked = false;
+    };
+    const onKey = (event) => {
+      if (event.key === "Escape") close();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [variant]);
+
+  const closeNav = (event) => {
+    if (event.target.closest("a") && navOn.current) navOn.current.checked = false;
+  };
+
+  return (
+    <header className="site-header" ref={header}>
+      <div className="wrap">
+        <Link className="site-logo" to="/">
+          <img src="/assets/img/logo.webp" alt="ГОС СЭС" />
+          <span>ГОС СЭС</span>
+        </Link>
+        {variant === "legal" || variant === "thanks" ? (
+          <Link className="legal-back" to="/">На главную</Link>
+        ) : null}
+        {variant === "landing" ? (
+          <>
+            <input className="nav-check visually-hidden" id="nav-on" type="checkbox" ref={navOn} />
+            <div className="header-end">
+              <Stats />
+              <div className="header-mid">
+                <a className="header-phone" href={PHONE_TEL}>{PHONE}</a>
+                <Socials />
+              </div>
+              <CallButton>
+                Вызвать специалиста<span className="btn-off" aria-hidden="true">−10%</span>
+              </CallButton>
+            </div>
+            <label className="nav-burger" htmlFor="nav-on">
+              <span className="visually-hidden">Меню</span>
+              <span className="nav-burger-icon" aria-hidden="true"></span>
+            </label>
+            <div className="nav-modal" onClick={closeNav}>
+              <label className="nav-modal-dismiss" htmlFor="nav-on">
+                <span className="visually-hidden">Закрыть меню</span>
+              </label>
+              <div className="nav-modal-card">
+                <nav className="site-nav" aria-label="Разделы">
+                  <details className="nav-drop">
+                    <summary>Вредители</summary>
+                    <div className="nav-drop-list">
+                      {SERVICES.map((item) => (
+                        <Link key={item.href} to={item.href}>{item.label}</Link>
+                      ))}
+                    </div>
+                  </details>
+                  <a href="#services">Цены</a>
+                  <a href="#process">Как работаем</a>
+                  <a href="#why">Преимущества</a>
+                  <a href="#team">Команда</a>
+                  <a href="#faq">FAQ</a>
+                  <a href="#contacts">Контакты</a>
+                </nav>
+                <div className="nav-modal-end">
+                  <Stats />
+                  <Socials />
+                  <a className="header-phone" href={PHONE_TEL}>{PHONE}</a>
+                  <CallButton>
+                    Вызвать специалиста<span className="btn-off" aria-hidden="true">−10%</span>
+                  </CallButton>
+                </div>
+              </div>
+            </div>
+          </>
+        ) : null}
+      </div>
+    </header>
+  );
+}

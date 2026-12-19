@@ -2,3 +2,5 @@
 .env.cloudflare
 .wrangler/
 workers/**/.wrangler/
+node_modules/
+dist/
