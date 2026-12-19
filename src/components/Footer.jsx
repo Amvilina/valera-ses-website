@@ -33,7 +33,7 @@ export default function Footer({ compact = false }) {
       <footer className="site-footer">
         <div className="wrap">
           <Link className="site-logo" to="/">
-            <img src="/assets/img/logo.webp" alt="ГОС СЭС" width="48" height="48" />
+            <img src="/assets/img/logo.webp" alt="ГОС СЭС" width="116" height="128" />
             <span>ГОС СЭС</span>
           </Link>
           {compact ? null : (

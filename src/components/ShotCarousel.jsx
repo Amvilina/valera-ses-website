@@ -72,7 +72,7 @@ export default function ShotCarousel({ items, lightboxId, label, className = "" 
                 setOpen(true);
               }}
             >
-              <img src={item.src} alt={item.alt} width={item.w} height={item.h} loading="lazy" />
+              <img src={item.thumb || item.src} alt={item.alt} width={item.tw || item.w} height={item.th || item.h} loading="lazy" />
             </button>
           ))}
         </div>

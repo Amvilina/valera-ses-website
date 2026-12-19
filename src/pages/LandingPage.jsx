@@ -46,7 +46,15 @@ export default function LandingPage({ page }) {
             </div>
           </div>
           <figure className="hero-visual">
-            <img src="/assets/img/hero.webp" alt="Специалист Гос СЭС в защитном костюме" width="745" height="1024" fetchPriority="high" />
+            <img
+              src="/assets/img/hero.webp"
+              srcSet="/assets/img/hero-400.webp 400w, /assets/img/hero.webp 745w"
+              sizes="(min-width: 64rem) min(38rem, 48vw), 100vw"
+              alt="Специалист Гос СЭС в защитном костюме"
+              width="745"
+              height="1024"
+              fetchPriority="high"
+            />
           </figure>
         </div>
       </section>
@@ -79,7 +87,15 @@ export default function LandingPage({ page }) {
                   ))}
                 </ul>
                 <figure className="price-shot">
-                  <img src={card.img} alt={card.alt} width="1200" height="800" loading="lazy" />
+                  <img
+                    src={card.img}
+                    srcSet={`${card.img.replace(".webp", "-640.webp")} 640w, ${card.img} 1200w`}
+                    sizes="(min-width: 56rem) 22rem, 80vw"
+                    alt={card.alt}
+                    width="1200"
+                    height="800"
+                    loading="lazy"
+                  />
                 </figure>
                 <CallButton className="btn btn-ghost" plan={card.plan}>
                   Узнать цену<span className="btn-off" aria-hidden="true">−10%</span>
@@ -102,7 +118,15 @@ export default function LandingPage({ page }) {
 
       <section className="process" id="process">
         <div className="process-bg" aria-hidden="true">
-          <img src="/assets/img/process.webp" alt="" width="683" height="1024" loading="lazy" />
+          <img
+            src="/assets/img/process.webp"
+            srcSet="/assets/img/process-400.webp 400w, /assets/img/process.webp 683w"
+            sizes="100vw"
+            alt=""
+            width="683"
+            height="1024"
+            loading="lazy"
+          />
         </div>
         <div className="wrap process-copy">
           <p className="section-kicker">Этапы</p>
@@ -131,7 +155,7 @@ export default function LandingPage({ page }) {
             {page.reasons.map(([icon, title, text]) => (
               <li key={title}>
                 <div className="reasons-head">
-                  <img src={`/assets/img/icons/${icon}.webp`} alt="" width="48" height="48" />
+                  <img src={`/assets/img/icons/${icon}.webp`} alt="" width="48" height="48" loading="lazy" />
                   <h3>{title}</h3>
                 </div>
                 <p>{text}</p>
@@ -165,7 +189,16 @@ export default function LandingPage({ page }) {
             {TEAM.map((person) => (
               <li key={person.name}>
                 <figure className="team-card">
-                  <img className={person.cls} src={person.img} alt={person.alt} width={person.w} height={person.h} loading="lazy" />
+                  <img
+                    className={person.cls}
+                    src={person.img}
+                    srcSet={`${person.img.replace(".webp", "-512.webp")} 512w, ${person.img} ${person.w}w`}
+                    sizes="(min-width: 70rem) 18rem, 45vw"
+                    alt={person.alt}
+                    width={person.w}
+                    height={person.h}
+                    loading="lazy"
+                  />
                   <figcaption>
                     <p className="team-years">{person.years}</p>
                     <h3>{person.name}</h3>
@@ -204,7 +237,15 @@ export default function LandingPage({ page }) {
             <p className="section-kicker">FAQ</p>
             <h2>{page.faqTitle}</h2>
             <figure className="faq-shot">
-              <img src="/assets/img/faq.webp" alt="Специалист со средством защиты" width="1024" height="768" loading="lazy" />
+              <img
+                src="/assets/img/faq.webp"
+                srcSet="/assets/img/faq-640.webp 640w, /assets/img/faq.webp 1024w"
+                sizes="(min-width: 64rem) 24rem, 90vw"
+                alt="Специалист со средством защиты"
+                width="1024"
+                height="768"
+                loading="lazy"
+              />
             </figure>
             <p>Не нашли ответа на свой вопрос? Напишите и мы перезвоним для бесплатной консультации.</p>
             <CallButton>
@@ -237,7 +278,15 @@ export default function LandingPage({ page }) {
             <p className="contacts-hours">Работаем 24/7</p>
           </div>
           <div className="contacts-map">
-            <img src="/assets/img/office-map.webp" alt="Офис на карте: Москва, ул. Берёзовая аллея, 7Б" width="1024" height="653" loading="lazy" />
+            <img
+              src="/assets/img/office-map.webp"
+              srcSet="/assets/img/office-map-640.webp 640w, /assets/img/office-map.webp 1024w"
+              sizes="(min-width: 64rem) 42rem, 90vw"
+              alt="Офис на карте: Москва, ул. Берёзовая аллея, 7Б"
+              width="1024"
+              height="653"
+              loading="lazy"
+            />
           </div>
         </div>
       </section>

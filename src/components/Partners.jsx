@@ -69,7 +69,7 @@ export default function Partners() {
         <ul className="partners-track" role="list" ref={track}>
           {PARTNERS.map((item) => (
             <li className="partners-logo" key={item.src}>
-              <img src={item.src} alt={item.alt} width={item.w} height={item.h} />
+              <img src={item.src} alt={item.alt} width={item.w} height={item.h} loading="lazy" />
             </li>
           ))}
         </ul>

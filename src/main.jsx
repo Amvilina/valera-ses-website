@@ -3,6 +3,16 @@ import { createRoot, hydrateRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 
+const apex = "xn----etb7amba7f.xn--p1ai";
+const host = location.hostname;
+const prodHost = host === apex || host === `www.${apex}` || host === "гос-сэс.рф" || host === "www.гос-сэс.рф";
+
+if (prodHost && (location.protocol !== "https:" || host !== apex)) {
+  location.replace(`https://${apex}${location.pathname}${location.search}${location.hash}`);
+} else if (location.pathname === "/index.html") {
+  history.replaceState(null, "", `/${location.search}${location.hash}`);
+}
+
 const redirect = sessionStorage.getItem("spa-redirect");
 if (redirect) {
   sessionStorage.removeItem("spa-redirect");

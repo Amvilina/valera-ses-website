@@ -91,7 +91,7 @@ export default function App() {
       <a className="skip-link" href="#content">К содержанию</a>
       <Routes>
         <Route path="/" element={<LandingShell page={LANDINGS.home} />} />
-        <Route path="/index.html" element={<LandingShell page={LANDINGS.home} />} />
+        <Route path="/index.html" element={<Navigate to="/" replace />} />
         <Route path="/tarakany.html" element={<LandingShell page={LANDINGS.tarakany} />} />
         <Route path="/klopy.html" element={<LandingShell page={LANDINGS.klopy} />} />
         <Route path="/gryzuny.html" element={<LandingShell page={LANDINGS.gryzuny} />} />

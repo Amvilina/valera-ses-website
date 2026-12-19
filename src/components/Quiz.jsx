@@ -84,7 +84,15 @@ export default function Quiz() {
   return (
     <section className={`quiz${open ? " is-open" : ""}`}>
       <div className="quiz-bg" aria-hidden="true">
-        <img src="/assets/img/quiz-treatment.webp" alt="" width="1280" height="720" loading="lazy" />
+        <img
+          src="/assets/img/quiz-treatment.webp"
+          srcSet="/assets/img/quiz-treatment-800.webp 800w, /assets/img/quiz-treatment.webp 1280w"
+          sizes="100vw"
+          alt=""
+          width="1280"
+          height="720"
+          loading="lazy"
+        />
       </div>
       <div className={`wrap quiz-grid${open ? " is-off" : ""}`}>
         <div className="quiz-side">
