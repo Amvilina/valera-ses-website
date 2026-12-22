@@ -98,6 +98,10 @@ export default function App() {
         <Route path="/tarakany.html" element={<LandingShell page={LANDINGS.tarakany} />} />
         <Route path="/klopy.html" element={<LandingShell page={LANDINGS.klopy} />} />
         <Route path="/gryzuny.html" element={<LandingShell page={LANDINGS.gryzuny} />} />
+        <Route path="/myshi.html" element={<LandingShell page={LANDINGS.myshi} />} />
+        <Route path="/krysy.html" element={<LandingShell page={LANDINGS.krysy} />} />
+        <Route path="/blohi.html" element={<LandingShell page={LANDINGS.blohi} />} />
+        <Route path="/kozheedy.html" element={<LandingShell page={LANDINGS.kozheedy} />} />
         <Route path="/dezinfekciya.html" element={<LandingShell page={LANDINGS.dezinfekciya} />} />
         <Route
           path="/blog.html"

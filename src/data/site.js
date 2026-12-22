@@ -7,7 +7,10 @@ export const LEAD_URL = "https://namaste-smolensk.ru/api/lead/ses";
 export const SERVICES = [
   { href: "/tarakany.html", label: "Тараканы" },
   { href: "/klopy.html", label: "Клопы" },
-  { href: "/gryzuny.html", label: "Грызуны" },
+  { href: "/myshi.html", label: "Мыши" },
+  { href: "/krysy.html", label: "Крысы" },
+  { href: "/blohi.html", label: "Блохи" },
+  { href: "/kozheedy.html", label: "Кожееды" },
   { href: "/dezinfekciya.html", label: "Вирусы, бактерии, плесень" },
 ];
 

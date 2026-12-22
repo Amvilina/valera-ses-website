@@ -25,7 +25,17 @@ function Stats() {
   );
 }
 
-const SECTION_PAGES = new Set(["/", "/tarakany.html", "/klopy.html", "/gryzuny.html", "/dezinfekciya.html"]);
+const SECTION_PAGES = new Set([
+  "/",
+  "/tarakany.html",
+  "/klopy.html",
+  "/gryzuny.html",
+  "/myshi.html",
+  "/krysy.html",
+  "/blohi.html",
+  "/kozheedy.html",
+  "/dezinfekciya.html",
+]);
 
 export default function Header({ variant = "landing" }) {
   const header = useRef(null);
