@@ -3,6 +3,7 @@ import { CERTS, PRICES, REVIEWS, TEAM } from "../data/site";
 import { CallButton } from "../components/CallModal";
 import { PhoneLink } from "../components/PhoneLink";
 import LeadForm from "../components/LeadForm";
+import RichText from "../components/RichText";
 import Partners from "../components/Partners";
 import Quiz from "../components/Quiz";
 import ShotCarousel from "../components/ShotCarousel";
@@ -250,7 +251,7 @@ export default function LandingPage({ page }) {
             {page.faq.map(([q, a]) => (
               <details key={q}>
                 <summary>{q}</summary>
-                <p>{a}</p>
+                <p><RichText text={a} /></p>
               </details>
             ))}
             {page.related?.length ? (

@@ -1,8 +1,9 @@
 import { Link } from "react-router-dom";
 import LeadForm from "../components/LeadForm";
+import RichText from "../components/RichText";
 
 function Block({ block }) {
-  if (block.type === "p") return <p>{block.text}</p>;
+  if (block.type === "p") return <p><RichText text={block.text} /></p>;
   if (block.type === "checks") {
     return (
       <ul className="checks">

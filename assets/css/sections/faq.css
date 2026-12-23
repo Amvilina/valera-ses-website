@@ -72,6 +72,11 @@
     font-size: var(--step-0);
   }
 
+  .faq-list details p a {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
   .faq-related {
     display: flex;
     flex-wrap: wrap;

@@ -1,5 +1,6 @@
 import { LANDINGS } from "./landings";
 import { BLOG_INDEX, getPost } from "./blog";
+import { plainText } from "../lib/rich-text";
 
 export const SITE = {
   origin: "https://xn----etb7amba7f.xn--p1ai",
@@ -240,7 +241,7 @@ export function jsonLd(page) {
       mainEntity: page.landing.faq.map(([question, answer]) => ({
         "@type": "Question",
         name: question,
-        acceptedAnswer: { "@type": "Answer", text: answer },
+        acceptedAnswer: { "@type": "Answer", text: plainText(answer) },
       })),
     });
   }
