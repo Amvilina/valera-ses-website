@@ -1,19 +1,5 @@
 @layer components {
   .hero {
-    /*
-      Крути только эти 10 строк — они действуют сразу.
-      x / y / rotate надписи видны от ширины окна ~1024px (блок на фото).
-    */
-    --offer-x: 52%;
-    --offer-y: 48%;
-    --offer-rotate: 4deg;
-    --offer-size: 2.6rem;
-    --offer-color: var(--color-gold);
-    --arrow-w: 9.25rem;
-    --arrow-stroke: 4.2;
-    --arrow-x: -7.75rem;
-    --arrow-y: -2.1rem;
-    --arrow-rotate: -18deg;
     padding-block-end: var(--space-5);
   }
 
@@ -71,43 +57,6 @@
 
   .hero-form {
     margin-top: var(--space-4);
-  }
-
-  .hero-offer {
-    display: grid;
-    justify-items: start;
-    gap: 0.05rem;
-    margin: 0 0 0.35rem;
-    color: var(--offer-color);
-    font-family: var(--font-hand);
-    font-size: var(--offer-size);
-    font-weight: 700;
-    line-height: 0.95;
-    max-width: 12.5rem;
-    filter:
-      drop-shadow(0 0 0.28rem oklch(1 0 0 / 0.92))
-      drop-shadow(0 0.06rem 0.12rem oklch(1 0 0 / 0.55));
-  }
-
-  .hero-offer-text b {
-    font-size: 1.42em;
-    font-weight: 700;
-  }
-
-  .hero-offer-arrow {
-    width: var(--arrow-w);
-    height: auto;
-    margin-inline-start: var(--arrow-x);
-    margin-block-start: var(--arrow-y);
-    rotate: var(--arrow-rotate);
-    overflow: visible;
-  }
-
-  .hero-offer-arrow path {
-    stroke: currentColor;
-    stroke-width: var(--arrow-stroke);
-    stroke-linecap: round;
-    stroke-linejoin: round;
   }
 
   .hero-copy .form-box {
@@ -197,10 +146,6 @@
       color: oklch(0.99 0.01 150);
     }
 
-    .hero-offer {
-      display: none;
-    }
-
     .hero-visual {
       position: absolute;
       inset: 0;
@@ -230,7 +175,6 @@
 
   @media (min-width: 64rem) {
     .hero-grid {
-      position: relative;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
       min-height: 28rem;
       gap: var(--space-5);
@@ -244,18 +188,6 @@
     .hero-visual img {
       height: 100%;
       min-height: 28rem;
-    }
-
-    .hero-offer {
-      position: absolute;
-      left: var(--offer-x);
-      top: var(--offer-y);
-      margin: 0;
-      width: 13rem;
-      max-width: none;
-      rotate: var(--offer-rotate);
-      pointer-events: none;
-      z-index: 2;
     }
   }
 }

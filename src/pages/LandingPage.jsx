@@ -35,13 +35,6 @@ export default function LandingPage({ page }) {
               <li>Работа только сертифицированными препаратами</li>
             </ul>
             <div className="hero-form">
-              <p className="hero-offer">
-                <span className="hero-offer-text"><b>10%</b> скидка при заказе онлайн</span>
-                <svg className="hero-offer-arrow" viewBox="0 0 160 136" fill="none" aria-hidden="true">
-                  <path d="M148 16c-18-6-52 2-78 28-18 18-34 42-46 78" />
-                  <path d="M6 94 24 122 52 102" />
-                </svg>
-              </p>
               <LeadForm idPrefix="hero" doneText="Заявка принята. Перезвоним согласовать время." />
             </div>
           </div>
