@@ -49,6 +49,7 @@ export const PRERENDER_PATHS = [
   "/soglasie.html",
   "/cookies.html",
   "/spasibo.html",
+  "/404.html",
 ];
 
 export function absUrl(path) {
@@ -111,12 +112,12 @@ export function resolvePage(pathname) {
     };
   }
   return {
-    path: "/",
-    title: LANDINGS.home.title,
-    description: LANDINGS.home.description,
-    robots: "index, follow",
+    path: path === "/404.html" ? "/404.html" : path,
+    title: "Страница не найдена — ГОС СЭС",
+    description: "Такой страницы на сайте ГОС СЭС нет.",
+    robots: "noindex, nofollow",
     type: "website",
-    landing: LANDINGS.home,
+    notFound: true,
   };
 }
 
@@ -137,8 +138,16 @@ export function jsonLd(page) {
       "@type": "PostalAddress",
       streetAddress: "ул. Берёзовая аллея, 7Б",
       addressLocality: "Москва",
+      addressRegion: "Москва",
+      postalCode: "127273",
       addressCountry: "RU",
     },
+    geo: {
+      "@type": "GeoCoordinates",
+      latitude: 55.853455,
+      longitude: 37.61168,
+    },
+    hasMap: "https://yandex.ru/maps/?text=127273%2C%20%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%91%D0%B5%D1%80%D1%91%D0%B7%D0%BE%D0%B2%D0%B0%D1%8F%20%D0%B0%D0%BB%D0%BB%D0%B5%D1%8F%2C%207%D0%91",
     areaServed: [
       { "@type": "City", name: "Москва" },
       { "@type": "AdministrativeArea", name: "Московская область" },

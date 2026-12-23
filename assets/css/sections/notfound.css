@@ -1,0 +1,40 @@
+@layer components {
+  .notfound {
+    padding-block: var(--section-space);
+  }
+
+  .notfound h1 {
+    max-width: 12ch;
+    font-size: clamp(2.4rem, 1.5rem + 3.5vw, 3.6rem);
+    line-height: 1.02;
+  }
+
+  .notfound p {
+    margin-top: 0.9rem;
+    max-width: 28ch;
+    font-size: var(--step-1);
+    color: var(--color-muted);
+  }
+
+  .notfound-home {
+    font-weight: 600;
+  }
+
+  .notfound-home a {
+    color: var(--color-ink);
+  }
+
+  .notfound-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 1rem;
+    margin: var(--space-4) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .notfound-links a {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+}

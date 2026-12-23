@@ -27,5 +27,6 @@
 @import url("./sections/faq.css") layer(components);
 @import url("./sections/contacts.css") layer(components);
 @import url("./sections/blog.css") layer(components);
+@import url("./sections/notfound.css") layer(components);
 @import url("./utilities.css") layer(utilities);
 @import url("./motion.css") layer(motion);

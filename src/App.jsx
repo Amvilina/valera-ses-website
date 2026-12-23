@@ -11,6 +11,7 @@ import LegalPage from "./pages/LegalPage";
 import ThanksPage from "./pages/ThanksPage";
 import BlogPage from "./pages/BlogPage";
 import BlogPostPage from "./pages/BlogPostPage";
+import NotFoundPage from "./pages/NotFoundPage";
 import { POSTS, getPost } from "./data/blog";
 import privacy from "./legal/privacy.html?raw";
 import oferta from "./legal/oferta.html?raw";
@@ -151,7 +152,26 @@ export default function App() {
             </>
           }
         />
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route
+          path="/404.html"
+          element={
+            <>
+              <Header variant="thanks" />
+              <NotFoundPage />
+              <Footer compact />
+            </>
+          }
+        />
+        <Route
+          path="*"
+          element={
+            <>
+              <Header variant="thanks" />
+              <NotFoundPage />
+              <Footer compact />
+            </>
+          }
+        />
       </Routes>
     </>
   );

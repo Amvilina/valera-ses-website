@@ -253,6 +253,13 @@ export default function LandingPage({ page }) {
                 <p>{a}</p>
               </details>
             ))}
+            {page.related?.length ? (
+              <nav className="faq-related" aria-label="По теме">
+                {page.related.map(([href, label]) => (
+                  <Link key={href} to={href}>{label}</Link>
+                ))}
+              </nav>
+            ) : null}
           </div>
         </div>
       </section>

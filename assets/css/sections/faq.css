@@ -72,6 +72,18 @@
     font-size: var(--step-0);
   }
 
+  .faq-related {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem 1rem;
+    margin-top: var(--space-4);
+  }
+
+  .faq-related a {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
   @media (min-width: 64rem) {
     .faq-grid {
       grid-template-columns: minmax(15rem, 0.78fr) minmax(0, 1.4fr);

@@ -13,12 +13,6 @@ if (prodHost && (location.protocol !== "https:" || host !== apex)) {
   history.replaceState(null, "", `/${location.search}${location.hash}`);
 }
 
-const redirect = sessionStorage.getItem("spa-redirect");
-if (redirect) {
-  sessionStorage.removeItem("spa-redirect");
-  history.replaceState(null, "", redirect);
-}
-
 document.addEventListener(
   "error",
   (event) => {
