@@ -27,6 +27,15 @@ function Block({ block }) {
       </ol>
     );
   }
+  if (block.type === "links") {
+    return (
+      <ul className="blog-links">
+        {block.items.map(([href, label]) => (
+          <li key={href}><Link to={href}>{label}</Link></li>
+        ))}
+      </ul>
+    );
+  }
   return null;
 }
 
@@ -43,7 +52,7 @@ export default function BlogPostPage({ post }) {
       <article className="blog-post">
         <div className="wrap blog-article">
           <header className="blog-post-head">
-            <p className="section-kicker">Подготовка квартиры</p>
+            <p className="section-kicker">{post.kicker}</p>
             <h1>{post.h1}</h1>
             <p className="blog-meta">
               <time dateTime={post.date}>{post.dateLabel}</time>
@@ -79,12 +88,12 @@ export default function BlogPostPage({ post }) {
           <div>
             <p className="section-kicker">Заявка</p>
             <h2>Оставьте номер</h2>
-            <p>Перезвоним и скажем, как подготовить квартиру к обработке.</p>
+            <p>{post.ctaText}</p>
           </div>
           <LeadForm
             idPrefix="blog-post"
             submitLabel="Заказать звонок"
-            note="Заявка из статьи: подготовка квартиры к обработке"
+            note={post.ctaNote}
           />
         </div>
       </section>

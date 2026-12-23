@@ -144,8 +144,21 @@
 
   .blog-post-body p,
   .blog-post-body .checks,
+  .blog-post-body .blog-links,
   .blog-steps {
     margin-top: var(--space-3);
+  }
+
+  .blog-links {
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.45rem;
+  }
+
+  .blog-links a {
+    color: var(--color-ink);
+    font-weight: 600;
   }
 
   .blog-post-body p {

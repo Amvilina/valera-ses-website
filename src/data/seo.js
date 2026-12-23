@@ -43,6 +43,7 @@ export const PRERENDER_PATHS = [
   "/dezinfekciya.html",
   "/blog.html",
   "/podgotovka-kvartiry.html",
+  "/priznaki-klopov.html",
   "/privacy.html",
   "/oferta.html",
   "/soglasie.html",

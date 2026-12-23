@@ -11,7 +11,7 @@ import LegalPage from "./pages/LegalPage";
 import ThanksPage from "./pages/ThanksPage";
 import BlogPage from "./pages/BlogPage";
 import BlogPostPage from "./pages/BlogPostPage";
-import { getPost } from "./data/blog";
+import { POSTS, getPost } from "./data/blog";
 import privacy from "./legal/privacy.html?raw";
 import oferta from "./legal/oferta.html?raw";
 import soglasie from "./legal/soglasie.html?raw";
@@ -114,17 +114,20 @@ export default function App() {
             </CallProvider>
           }
         />
-        <Route
-          path="/podgotovka-kvartiry.html"
-          element={
-            <CallProvider>
-              <Header variant="landing" />
-              <BlogPostPage post={getPost("/podgotovka-kvartiry.html")} />
-              <Footer />
-              <CookieBanner />
-            </CallProvider>
-          }
-        />
+        {POSTS.map((post) => (
+          <Route
+            key={post.path}
+            path={post.path}
+            element={
+              <CallProvider>
+                <Header variant="landing" />
+                <BlogPostPage post={getPost(post.path)} />
+                <Footer />
+                <CookieBanner />
+              </CallProvider>
+            }
+          />
+        ))}
         {Object.entries(LEGAL).map(([path, page]) => (
           <Route
             key={path}
