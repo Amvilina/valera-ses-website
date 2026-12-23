@@ -16,7 +16,7 @@ export default function BlogPage() {
             <h1>Блог</h1>
           </div>
           <ul className="blog-gallery" role="list">
-            {POSTS.map((post) => (
+            {[...POSTS].sort((a, b) => b.date.localeCompare(a.date)).map((post) => (
               <li key={post.path}>
                 <article className="blog-card">
                   <Link className="blog-card-shot" to={post.path}>

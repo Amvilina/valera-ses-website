@@ -73,6 +73,16 @@
     text-decoration-color: var(--color-gold);
   }
 
+  .site-nav a.nav-page {
+    color: var(--color-gold);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .site-nav a.nav-page:hover {
+    color: var(--color-ink);
+  }
+
   .nav-drop {
     position: relative;
   }

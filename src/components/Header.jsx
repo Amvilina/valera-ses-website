@@ -118,8 +118,8 @@ export default function Header({ variant = "landing" }) {
                   <a href={sectionHref("why")}>Преимущества</a>
                   <a href={sectionHref("team")}>Команда</a>
                   <a href={sectionHref("faq")}>FAQ</a>
-                  <Link to="/blog.html">Блог</Link>
                   <a href={sectionHref("contacts")}>Контакты</a>
+                  <Link className="nav-page" to="/blog.html">Блог</Link>
                 </nav>
                 <div className="nav-modal-end">
                   <Stats />
