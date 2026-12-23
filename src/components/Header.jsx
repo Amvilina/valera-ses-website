@@ -1,7 +1,8 @@
 import { useEffect, useRef } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { MAX_URL, PHONE, PHONE_TEL, SERVICES, TG_URL } from "../data/site";
+import { MAX_URL, SERVICES, TG_URL } from "../data/site";
 import { CallButton } from "./CallModal";
+import { PhoneLink } from "./PhoneLink";
 
 function Socials() {
   return (
@@ -87,7 +88,7 @@ export default function Header({ variant = "landing" }) {
             <div className="header-end">
               <Stats />
               <div className="header-mid">
-                <a className="header-phone" href={PHONE_TEL}>{PHONE}</a>
+                <PhoneLink className="header-phone" />
                 <Socials />
               </div>
               <CallButton>
@@ -123,7 +124,7 @@ export default function Header({ variant = "landing" }) {
                 <div className="nav-modal-end">
                   <Stats />
                   <Socials />
-                  <a className="header-phone" href={PHONE_TEL}>{PHONE}</a>
+                  <PhoneLink className="header-phone" />
                   <CallButton>
                     Вызвать специалиста<span className="btn-off" aria-hidden="true">−10%</span>
                   </CallButton>

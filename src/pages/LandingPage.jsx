@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { CERTS, PRICES, REVIEWS, TEAM } from "../data/site";
 import { CallButton } from "../components/CallModal";
+import { PhoneLink } from "../components/PhoneLink";
 import LeadForm from "../components/LeadForm";
 import Partners from "../components/Partners";
 import Quiz from "../components/Quiz";
@@ -267,7 +268,7 @@ export default function LandingPage({ page }) {
               <p>Москва, ул. Берёзовая аллея, 7Б</p>
               <p className="contacts-metro">ст. м. Ботанический сад</p>
             </address>
-            <p><a className="contacts-phone" href="tel:+74959759702">+7 (495) 975-97-02</a></p>
+            <p><PhoneLink className="contacts-phone" /></p>
             <p className="contacts-hours">Работаем 24/7</p>
           </div>
           <div className="contacts-map">

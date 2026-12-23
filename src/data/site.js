@@ -3,6 +3,7 @@ export const PHONE_TEL = "tel:+74959759702";
 export const MAX_URL = "https://max.ru/u/f9LHodD0cOJitkMRdVPSU_ykallpCi2oolahQbnlsm-IitpahW5vZCmAij8";
 export const TG_URL = "https://t.me/dezcentrses";
 export const LEAD_URL = "https://namaste-smolensk.ru/api/lead/ses";
+export const LEAD_PHONE_URL = "https://namaste-smolensk.ru/api/lead/ses/phone";
 
 export const SERVICES = [
   { href: "/tarakany.html", label: "Тараканы" },

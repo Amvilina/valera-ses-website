@@ -51,6 +51,10 @@ function clientId() {
   });
 }
 
+export async function visitorIds() {
+  return { clientId: await clientId(), yclid: yclid() };
+}
+
 export async function sendLead({ phone, name = "", plan = "", note = "" }) {
   const response = await fetch(LEAD_URL, {
     method: "POST",
@@ -61,8 +65,7 @@ export async function sendLead({ phone, name = "", plan = "", note = "" }) {
       plan: plan.trim(),
       note: note.trim(),
       page: location.href,
-      clientId: await clientId(),
-      yclid: yclid(),
+      ...(await visitorIds()),
     }),
   });
   const data = await response.json().catch(() => ({}));

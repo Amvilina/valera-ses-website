@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { PHONE, PHONE_TEL, SERVICES } from "../data/site";
+import { SERVICES } from "../data/site";
+import { PhoneLink } from "./PhoneLink";
 import { lockScroll, restoreScroll } from "../lib/scrollLock";
 
 export default function Footer({ compact = false }) {
@@ -70,7 +71,7 @@ export default function Footer({ compact = false }) {
               </p>
             </>
           )}
-          <p><a href={PHONE_TEL}>{PHONE}</a></p>
+          <p><PhoneLink /></p>
         </div>
       </footer>
       {compact ? null : (
