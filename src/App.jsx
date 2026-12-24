@@ -12,6 +12,7 @@ import ThanksPage from "./pages/ThanksPage";
 import BlogPage from "./pages/BlogPage";
 import BlogPostPage from "./pages/BlogPostPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import { CityProvider, useCity } from "./lib/CityContext";
 import { POSTS, getPost } from "./data/blog";
 import privacy from "./legal/privacy.html?raw";
 import oferta from "./legal/oferta.html?raw";
@@ -59,6 +60,9 @@ function usePageChrome() {
 }
 
 function LandingShell({ page }) {
+  const { personalize } = useCity();
+  const view = personalize(page);
+
   useEffect(() => {
     if (!document.querySelector('link[href*="cdn.envybox.io"]')) {
       const link = document.createElement("link");
@@ -78,7 +82,7 @@ function LandingShell({ page }) {
   return (
     <CallProvider>
       <Header variant="landing" />
-      <LandingPage page={page} />
+      <LandingPage page={view} />
       <Footer />
       <CookieBanner />
     </CallProvider>
@@ -90,8 +94,8 @@ export default function App() {
   usePageChrome();
 
   return (
-    <>
-      <Seo pathname={location.pathname} />
+    <CityProvider>
+      <Seo pathname={location.pathname} search={location.search} />
       <a className="skip-link" href="#content">К содержанию</a>
       <Routes>
         <Route path="/" element={<LandingShell page={LANDINGS.home} />} />
@@ -173,6 +177,6 @@ export default function App() {
           }
         />
       </Routes>
-    </>
+    </CityProvider>
   );
 }

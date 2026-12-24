@@ -7,8 +7,10 @@ import RichText from "../components/RichText";
 import Partners from "../components/Partners";
 import Quiz from "../components/Quiz";
 import ShotCarousel from "../components/ShotCarousel";
+import { useCity } from "../lib/CityContext";
 
 export default function LandingPage({ page }) {
+  const { withCity } = useCity();
   return (
     <main id="content">
       {page.path !== "/" ? (
@@ -24,7 +26,7 @@ export default function LandingPage({ page }) {
           <div className="hero-copy">
             <div className="hero-lead">
               <h1>{page.h1}</h1>
-              <p className="hero-place">Москва и МО</p>
+              <p className="hero-place">{page.cityLabel ?? "Москва и МО"}</p>
             </div>
             <p className="hero-price">
               <span className="hero-price-sum">от 800 ₽</span>
@@ -257,7 +259,7 @@ export default function LandingPage({ page }) {
             {page.related?.length ? (
               <nav className="faq-related" aria-label="По теме">
                 {page.related.map(([href, label]) => (
-                  <Link key={href} to={href}>{label}</Link>
+                  <Link key={href} to={withCity(href)}>{label}</Link>
                 ))}
               </nav>
             ) : null}

@@ -6,3 +6,4 @@ ads-export/
 workers/**/.wrangler/
 node_modules/
 dist/
+yandex-direct/

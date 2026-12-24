@@ -1,5 +1,6 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { absUrl, jsonLd, resolvePage, SITE } from "../data/seo";
+import { personalizeLanding, readCityFromSearch } from "../lib/city-personalize";
 
 function upsert(selector, create) {
   let node = document.head.querySelector(selector);
@@ -63,9 +64,23 @@ export function applySeo(page) {
   ld.textContent = JSON.stringify(jsonLd(page));
 }
 
-export default function Seo({ pathname }) {
+function pageForSeo(pathname, search) {
+  const base = resolvePage(pathname);
+  const city = readCityFromSearch(search || "");
+  if (!city || !base.landing) return base;
+  const landing = personalizeLanding(base.landing, city);
+  return {
+    ...base,
+    title: landing.title,
+    description: landing.description,
+    landing,
+  };
+}
+
+export default function Seo({ pathname, search = "" }) {
+  const page = useMemo(() => pageForSeo(pathname, search), [pathname, search]);
   useEffect(() => {
-    applySeo(resolvePage(pathname));
-  }, [pathname]);
+    applySeo(page);
+  }, [page]);
   return null;
 }

@@ -1,0 +1,162 @@
+[
+  {
+    "slug": "msk",
+    "name": "Москва",
+    "prep": "в Москве"
+  },
+  {
+    "slug": "mo",
+    "name": "Москва и МО",
+    "prep": "в Москве и МО"
+  },
+  {
+    "slug": "balashiha",
+    "name": "Балашиха",
+    "prep": "в Балашихе"
+  },
+  {
+    "slug": "podolsk",
+    "name": "Подольск",
+    "prep": "в Подольске"
+  },
+  {
+    "slug": "himki",
+    "name": "Химки",
+    "prep": "в Химках"
+  },
+  {
+    "slug": "korolev",
+    "name": "Королёв",
+    "prep": "в Королёве"
+  },
+  {
+    "slug": "mytishchi",
+    "name": "Мытищи",
+    "prep": "в Мытищах"
+  },
+  {
+    "slug": "lyubertsy",
+    "name": "Люберцы",
+    "prep": "в Люберцах"
+  },
+  {
+    "slug": "krasnogorsk",
+    "name": "Красногорск",
+    "prep": "в Красногорске"
+  },
+  {
+    "slug": "odintsovo",
+    "name": "Одинцово",
+    "prep": "в Одинцово"
+  },
+  {
+    "slug": "elektrostal",
+    "name": "Электросталь",
+    "prep": "в Электростали"
+  },
+  {
+    "slug": "serpukhov",
+    "name": "Серпухов",
+    "prep": "в Серпухове"
+  },
+  {
+    "slug": "domodedovo",
+    "name": "Домодедово",
+    "prep": "в Домодедово"
+  },
+  {
+    "slug": "shchelkovo",
+    "name": "Щёлково",
+    "prep": "в Щёлково"
+  },
+  {
+    "slug": "zhukovsky",
+    "name": "Жуковский",
+    "prep": "в Жуковском"
+  },
+  {
+    "slug": "ramenskoe",
+    "name": "Раменское",
+    "prep": "в Раменском"
+  },
+  {
+    "slug": "kolomna",
+    "name": "Коломна",
+    "prep": "в Коломне"
+  },
+  {
+    "slug": "reutov",
+    "name": "Реутов",
+    "prep": "в Реутове"
+  },
+  {
+    "slug": "dolgoprudny",
+    "name": "Долгопрудный",
+    "prep": "в Долгопрудном"
+  },
+  {
+    "slug": "pushkino",
+    "name": "Пушкино",
+    "prep": "в Пушкино"
+  },
+  {
+    "slug": "noginsk",
+    "name": "Ногинск",
+    "prep": "в Ногинске"
+  },
+  {
+    "slug": "sergiev-posad",
+    "name": "Сергиев Посад",
+    "prep": "в Сергиевом Посаде"
+  },
+  {
+    "slug": "vidnoe",
+    "name": "Видное",
+    "prep": "в Видном"
+  },
+  {
+    "slug": "orehovo-zuevo",
+    "name": "Орехово-Зуево",
+    "prep": "в Орехово-Зуево"
+  },
+  {
+    "slug": "dmitrov",
+    "name": "Дмитров",
+    "prep": "в Дмитрове"
+  },
+  {
+    "slug": "klin",
+    "name": "Клин",
+    "prep": "в Клину"
+  },
+  {
+    "slug": "istra",
+    "name": "Истра",
+    "prep": "в Истре"
+  },
+  {
+    "slug": "fryazino",
+    "name": "Фрязино",
+    "prep": "во Фрязино"
+  },
+  {
+    "slug": "kotelniki",
+    "name": "Котельники",
+    "prep": "в Котельниках"
+  },
+  {
+    "slug": "dubna",
+    "name": "Дубна",
+    "prep": "в Дубне"
+  },
+  {
+    "slug": "zvenigorod",
+    "name": "Звенигород",
+    "prep": "в Звенигороде"
+  },
+  {
+    "slug": "lobnya",
+    "name": "Лобня",
+    "prep": "в Лобне"
+  }
+]
