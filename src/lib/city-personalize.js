@@ -8,14 +8,33 @@ export function locative(city) {
   return city.prep.replace(/^в(?:о)?\s+/u, "");
 }
 
+/** «Балашиха и пригород», «Москва и пригород». */
+export function cityAreaLabel(city) {
+  if (!city) return "Москва и пригород";
+  return city.area ?? (city.slug === "mo" ? "Москва и МО" : `${city.name} и пригород`);
+}
+
+/** «в Балашихе и пригороде», «в Москве и пригороде». */
+export function cityAreaPrep(city) {
+  if (!city) return "в Москве и пригороде";
+  if (city.areaPrep) return city.areaPrep;
+  if (city.slug === "mo") return city.prep;
+  return `${city.prep} и пригороде`;
+}
+
 function replacements(city) {
   const loc = locative(city);
+  const area = cityAreaLabel(city);
+  const areaPrep = cityAreaPrep(city);
   return [
-    ["в Москве и МО", `${city.prep} и по области`],
-    ["Москве и МО", `${loc} и по области`],
-    ["Москва и МО", `${city.name} и МО`],
-    ["по Москве и области", `${city.prep} и по области`],
-    ["по Москве", `по ${loc}`],
+    ["в Москве и МО", areaPrep],
+    ["Москве и МО", `${loc} и пригороде`],
+    ["Москва и МО", area],
+    ["Москва и пригород", area],
+    ["в Москве и пригороде", areaPrep],
+    ["по Москве и области", areaPrep],
+    ["по Москве и пригороду", `по ${loc} и пригороду`],
+    ["по Москве", `по ${loc} и пригороду`],
     ["в Москве", city.prep],
     ["Москве", loc],
     ["Москва", city.name],
@@ -23,7 +42,7 @@ function replacements(city) {
 }
 
 export function personalizeText(text, city) {
-  if (!text || !city || city.slug === "msk") return text;
+  if (!text || !city || city.slug === "msk" || city.slug === "mo") return text;
   let out = text;
   for (const [from, to] of replacements(city)) {
     out = out.split(from).join(to);
@@ -55,8 +74,8 @@ export function personalizeLanding(page, city) {
       personalizeText(text, city),
     ]),
     faq: personalizeStringArray(page.faq, city),
-    cityLabel: city.name,
-    cityPrep: city.prep,
+    cityLabel: cityAreaLabel(city),
+    cityPrep: cityAreaPrep(city),
   };
 }
 

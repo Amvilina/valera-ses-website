@@ -26,7 +26,7 @@ export default function LandingPage({ page }) {
           <div className="hero-copy">
             <div className="hero-lead">
               <h1>{page.h1}</h1>
-              <p className="hero-place">{page.cityLabel ?? "Москва и МО"}</p>
+              <p className="hero-place">{page.cityLabel ?? "Москва и пригород"}</p>
             </div>
             <p className="hero-price">
               <span className="hero-price-sum">от 800 ₽</span>
