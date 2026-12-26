@@ -49,7 +49,11 @@ function usePageChrome() {
   const location = useLocation();
 
   useEffect(() => {
-    window.ym?.(114209573, "hit", location.pathname + location.search + location.hash);
+    window.ym?.(
+      114209573,
+      "hit",
+      `https://гос-сэс.рф${location.pathname}${location.search}${location.hash}`,
+    );
     if (location.hash) {
       const id = location.hash.slice(1);
       requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView());

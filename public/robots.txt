@@ -13,5 +13,5 @@ Disallow: /lxq-desk.html
 Disallow: /404.html
 Clean-param: utm_source&utm_medium&utm_campaign&utm_content&utm_term&yclid&ysclid&gclid&fbclid
 
-Sitemap: https://xn----etb7amba7f.xn--p1ai/sitemap.xml
-Host: xn----etb7amba7f.xn--p1ai
+Sitemap: https://гос-сэс.рф/sitemap.xml
+Host: гос-сэс.рф

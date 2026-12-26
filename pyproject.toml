@@ -1,0 +1,24 @@
+[project]
+name = "valera-site"
+version = "0.0.0"
+requires-python = ">=3.9"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["ruff>=0.8.0"]
+
+[tool.ruff]
+target-version = "py39"
+line-length = 100
+extend-exclude = [
+    ".git",
+    ".cursor",
+    ".venv",
+    "node_modules",
+    "dist",
+    "ads-export",
+    "public",
+]
+
+[tool.ruff.format]
+quote-style = "double"

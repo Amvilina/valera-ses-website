@@ -6,7 +6,8 @@
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist/server --emptyOutDir false && node scripts/prerender.mjs",
     "preview": "vite preview",
-    "indexnow": "node scripts/indexnow.mjs"
+    "indexnow": "node scripts/indexnow.mjs",
+    "postinstall": "node scripts/install-ruff-bin.mjs"
   },
   "dependencies": {
     "react": "^19.2.0",

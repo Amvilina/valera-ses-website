@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 
 const key = "b32c9e5ec6c5831fff58b45969dd297b";
-const host = "xn----etb7amba7f.xn--p1ai";
+const host = "гос-сэс.рф";
 const sitemap = readFileSync(new URL("../public/sitemap.xml", import.meta.url), "utf8");
 const urlList = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 
