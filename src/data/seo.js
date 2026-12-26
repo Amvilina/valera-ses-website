@@ -3,7 +3,7 @@ import { BLOG_INDEX, getPost } from "./blog";
 import { plainText } from "../lib/rich-text";
 
 export const SITE = {
-  origin: "https://гос-сэс.рф",
+  origin: "https://xn----etb7amba7f.xn--p1ai",
   name: "ГОС СЭС",
   legalName: "ИП Гуреев Валерий Вячеславович",
   phone: "+74959759702",
