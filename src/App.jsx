@@ -52,7 +52,7 @@ function usePageChrome() {
     window.ym?.(
       114209573,
       "hit",
-      `https://гос-сэс.рф${location.pathname}${location.search}${location.hash}`,
+      window.location.href,
     );
     if (location.hash) {
       const id = location.hash.slice(1);
