@@ -1,1 +1,1 @@
-{"files": ["src/main.jsx", "src/data/seo.js", "src/App.jsx", "index.html", "public/lxq-mark.html", "public/lxq-desk.html", "public/sitemap.xml", "public/robots.txt", "public/404.html", "scripts/indexnow.mjs", "public/_redirects", "public/.htaccess"], "reported": true}
+{"files": ["src/data/blog.js", "src/data/seo.js", "public/sitemap.xml", "src/data/landings.js", "public/assets/js/mark.js"], "reported": true}

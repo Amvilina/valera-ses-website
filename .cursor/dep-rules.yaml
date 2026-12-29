@@ -1,0 +1,34 @@
+data:
+  files:
+    - "src/data/**"
+
+lib:
+  files:
+    - "src/lib/**"
+  deny:
+    - layer: pages
+    - layer: components
+    - layer: app
+
+components:
+  files:
+    - "src/components/**"
+  deny:
+    - layer: pages
+    - layer: app
+
+pages:
+  files:
+    - "src/pages/**"
+  deny:
+    - layer: app
+
+app:
+  files:
+    - "src/App.jsx"
+    - "src/main.jsx"
+    - "src/entry-server.jsx"
+
+scripts:
+  files:
+    - "scripts/**"
