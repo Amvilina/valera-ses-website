@@ -53,6 +53,7 @@ export const LANDINGS = {
     h1: "Уничтожение тараканов в день обращения",
     faqTitle: "Частые вопросы об обработке от тараканов",
     related: [
+      ["/priznaki-tarakanov.html", "Как понять, что в квартире тараканы"],
       ["/podgotovka-kvartiry.html", "Как подготовить квартиру к обработке"],
     ],
     process: [
