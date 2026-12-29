@@ -6,6 +6,7 @@
     "dev": "vite",
     "build": "vite build && vite build --ssr src/entry-server.jsx --outDir dist/server --emptyOutDir false && node scripts/prerender.mjs",
     "preview": "vite preview",
+    "deploy": "python3 scripts/deploy-ftp.py",
     "indexnow": "node scripts/indexnow.mjs",
     "postinstall": "node scripts/install-ruff-bin.mjs"
   },
