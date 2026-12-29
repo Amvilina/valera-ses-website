@@ -144,42 +144,38 @@
     showError("");
     const PDFLib = window.PDFLib;
     if (!pdfBytes || !PDFLib) return;
-    const pdfDoc = await PDFLib.PDFDocument.load(pdfBytes);
-    const stampPng = await pdfDoc.embedPng(await fetchBytes(STAMP_SRC));
-    const signPng = await pdfDoc.embedPng(await fetchBytes(SIGN_SRC));
-    stage.querySelectorAll(".mark-item").forEach((item) => {
-      const wrap = item.parentElement;
-      const canvas = wrap.querySelector("canvas");
-      const page = pdfDoc.getPage(Number(wrap.dataset.page));
-      const { width, height } = page.getSize();
-      const sx = width / canvas.clientWidth;
-      const sy = height / canvas.clientHeight;
-      page.drawImage(item.classList.contains("is-stamp") ? stampPng : signPng, {
-        x: item.offsetLeft * sx,
-        y: height - (item.offsetTop + item.offsetHeight) * sy,
-        width: item.offsetWidth * sx,
-        height: item.offsetHeight * sy,
-      });
-    });
-    const out = await pdfDoc.save();
-    const name = `${String(fileName || "document").replace(/\.pdf$/i, "")}-signed.pdf`;
-    const blob = new Blob([new Uint8Array(out)], { type: "application/pdf" });
-    const file = new File([blob], name, { type: "application/pdf" });
+    const tab = window.open("", "_blank");
     try {
-      await navigator.share({ files: [file], title: name });
-      return;
+      const pdfDoc = await PDFLib.PDFDocument.load(pdfBytes);
+      const stampPng = await pdfDoc.embedPng(await fetchBytes(STAMP_SRC));
+      const signPng = await pdfDoc.embedPng(await fetchBytes(SIGN_SRC));
+      stage.querySelectorAll(".mark-item").forEach((item) => {
+        const wrap = item.parentElement;
+        const canvas = wrap.querySelector("canvas");
+        const page = pdfDoc.getPage(Number(wrap.dataset.page));
+        const { width, height } = page.getSize();
+        const sx = width / canvas.clientWidth;
+        const sy = height / canvas.clientHeight;
+        page.drawImage(item.classList.contains("is-stamp") ? stampPng : signPng, {
+          x: item.offsetLeft * sx,
+          y: height - (item.offsetTop + item.offsetHeight) * sy,
+          width: item.offsetWidth * sx,
+          height: item.offsetHeight * sy,
+        });
+      });
+      const out = await pdfDoc.save();
+      const blob = new Blob([new Uint8Array(out)], { type: "application/pdf" });
+      const url = URL.createObjectURL(blob);
+      if (tab) {
+        tab.location = url;
+      } else {
+        window.open(url, "_blank");
+      }
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
     } catch (err) {
-      if (err.name === "AbortError") return;
+      tab?.close();
+      throw err;
     }
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = name;
-    link.type = "application/pdf";
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 10000);
   };
 
   fileInput.addEventListener("change", async () => {
@@ -211,7 +207,7 @@
     try {
       await download();
     } catch (err) {
-      showError(err instanceof Error ? err.message : "Не удалось сохранить PDF.");
+      showError(err instanceof Error ? err.message : "Не удалось открыть PDF.");
     }
   });
 })();
